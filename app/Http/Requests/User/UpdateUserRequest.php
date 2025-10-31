@@ -22,10 +22,10 @@ class UpdateUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'min:3', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $this->route('user')],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
-            'role_id' => ['required', 'string', 'exists:roles,id'],
+            'name' => ['sometimes', 'string', 'min:3', 'max:255'],
+            'email' => ['sometimes', 'string', 'email', 'max:255', 'unique:users,email,' . $this->route('user')->id],
+            'password' => ['sometimes', 'string', 'min:8', 'confirmed'],
+            'role_id' => ['sometimes', 'string', 'exists:roles,id'],
         ];
     }
 }

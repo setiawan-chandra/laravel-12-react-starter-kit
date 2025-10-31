@@ -27,12 +27,9 @@ class UserRepository extends Repository implements RepositoryContract
      */
     public function create(array $data)
     {
-        // Remove password_confirmation
-        unset($data['password_confirmation']);
-
-        // Hash password if provided
-        if (isset($data['password'])) {
+        if (isset($data['password']) && isset($data['password_confirmation'])) {
             $data['password'] = Hash::make($data['password']);
+            unset($data['password_confirmation']);
         }
 
         return parent::create($data);
@@ -47,15 +44,9 @@ class UserRepository extends Repository implements RepositoryContract
      */
     public function update(\Illuminate\Database\Eloquent\Model $model, array $data)
     {
-        // Remove password_confirmation
-        unset($data['password_confirmation']);
-
-        // Hash password if provided and not empty
-        if (isset($data['password']) && !empty($data['password'])) {
+        if (isset($data['password']) && isset($data['password_confirmation'])) {
             $data['password'] = Hash::make($data['password']);
-        } else {
-            // Remove password if empty (don't update)
-            unset($data['password']);
+            unset($data['password_confirmation']);
         }
 
         return parent::update($model, $data);
