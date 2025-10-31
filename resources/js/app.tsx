@@ -1,10 +1,12 @@
 import '../css/app.css';
 
-import { createInertiaApp, router } from '@inertiajs/react';
+import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { initializeTheme } from './hooks/use-appearance';
+import { FlashMessageHandler } from './components/flash-message-handler';
+import { ToastContainer } from './components/toast-notification';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -21,6 +23,8 @@ createInertiaApp({
         root.render(
             <StrictMode>
                 <App {...props} />
+                <FlashMessageHandler />
+                <ToastContainer />
             </StrictMode>,
         );
     },
